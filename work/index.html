@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ร่วมงานกับ The Simple Past ช่องเล่าประวัติศาสตร์ภาษาไทย ดูตำแหน่งสินค้าในการ์ดและในคลิป แล้วขอข้อมูลคนดูได้ในหน้าเดียว">
+<link rel="icon" href="img/logo.png">
+<title>ร่วมงานกับ The Simple Past</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;800&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4ecdc;--line:#e2d5bd;--ink:#1d1a16;--red:#b3261e;--yellow:#ffd23f;--muted:#5c5345;--card:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:Sarabun,sans-serif;font-size:18px;color:var(--ink);background-color:var(--paper);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;line-height:1.65}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Prompt,sans-serif;line-height:1.25;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.draft{background:var(--ink);color:var(--paper);font-family:Prompt,sans-serif;font-size:15px;text-align:center;padding:8px 14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.brand{display:flex;align-items:center;gap:12px;font-family:Prompt,sans-serif;font-weight:800;font-size:20px}
+.brand img{width:48px;height:48px;border-radius:50%}
+.brand,.top .btn{white-space:nowrap}
+@media(max-width:420px){.brand{font-size:17px;gap:8px}.brand img{width:40px;height:40px}.top .btn{font-size:14px;padding:8px 12px}}
+.btn{display:inline-block;font-family:Prompt,sans-serif;font-weight:800;font-size:18px;padding:13px 22px;border-radius:12px;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:#fff;cursor:pointer}
+.btn.red{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.small{font-size:16px;padding:9px 16px}
+.tag{display:inline-block;font-family:Prompt,sans-serif;font-weight:600;font-size:15px;background:var(--yellow);padding:4px 12px;border:2px solid var(--ink);border-radius:8px}
+.hl{background:var(--yellow);padding:0 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+section{padding:34px 0}
+.hero{padding:22px 0 30px}
+.hero h1{font-size:clamp(30px,6vw,50px);font-weight:800;margin:14px 0 14px}
+.hero p{max-width:640px;font-size:20px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+h2{font-size:clamp(24px,4.4vw,34px);font-weight:800;margin-bottom:8px}
+.sub{color:var(--muted);max-width:680px;margin-bottom:22px}
+.box{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:20px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.fact b{display:block;font-family:Prompt,sans-serif;font-size:19px;margin-bottom:4px}
+.num{font-family:Prompt,sans-serif;font-weight:800;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.num.todo{color:#a89c86}
+.numlabel{font-size:16px;color:var(--muted);margin-top:4px}
+.note{font-size:15px;color:var(--muted);margin-top:12px}
+/* mockups */
+.mock{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;align-items:start}
+.mock.wide{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+@media(max-width:820px){.mock,.mock.wide{grid-template-columns:1fr}}
+.phone{background:#fff;border:2px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:6px 6px 0 var(--ink)}
+.fbhead{display:flex;gap:10px;align-items:center;padding:12px 14px 8px}
+.fbhead img{width:40px;height:40px;border-radius:50%}
+.fbhead b{font-family:Prompt,sans-serif;font-size:15px;display:block;line-height:1.2}
+.fbhead span{font-size:13px;color:#65676b;display:block;line-height:1.3}
+.fbcap{padding:0 14px 10px;font-size:15px;line-height:1.5}
+.stage{position:relative;container-type:inline-size}
+.pin{position:absolute;width:34px;height:34px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);font-family:Prompt,sans-serif;font-weight:800;font-size:17px;display:grid;place-items:center;transform:translate(-50%,-50%);box-shadow:2px 2px 0 var(--ink);z-index:3}
+.slot{position:absolute;border:3px dashed var(--red);background:rgba(255,255,255,.93);border-radius:10px;display:flex;align-items:center;justify-content:center;gap:10px;font-family:Prompt,sans-serif;font-weight:800;color:var(--red);text-align:center;line-height:1.15;z-index:2}
+.slot small{font-weight:600;color:var(--ink);font-size:.78em}
+.logo-ph{flex:none;border:2px dashed var(--red);border-radius:8px;padding:4px 10px;font-size:.8em;background:#fff}
+.fbcomment{display:flex;gap:8px;padding:10px 14px 14px;border-top:1px solid #e4e6eb;position:relative}
+.fbcomment img{width:32px;height:32px;border-radius:50%}
+.bubble{background:#f0f2f5;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.45}
+.bubble b{font-family:Prompt,sans-serif;font-size:13px;display:block}
+.bubble u{color:#0064d1}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.legend li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.legend .n{position:static;transform:none;flex:none}
+.legend b{font-family:Prompt,sans-serif;display:block}
+/* clip timeline */
+.tl{display:flex;height:46px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;font-family:Prompt,sans-serif;font-weight:600;font-size:14px;background:#fff}
+.tl div{display:grid;place-items:center;text-align:center;line-height:1.1;padding:0 4px;border-right:2px solid var(--ink);white-space:nowrap;overflow:hidden}
+.tl div:last-child{border-right:0}
+.tl .hook{flex:4;background:#fff}
+.tl .story1{flex:11;background:var(--paper)}
+.tl .sp{flex:12;background:var(--red);color:#fff}
+.tl .story2{flex:70;background:var(--paper)}
+.tl .end{flex:3;background:var(--yellow)}
+.tlmarks{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+.tlkey{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin-top:8px}.tlkey span{display:flex;align-items:center;gap:7px}.tlkey i{width:16px;height:16px;border:2px solid var(--ink);border-radius:4px;display:block}
+.screens{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:22px}
+.screen{border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#000;position:relative;aspect-ratio:16/9;container-type:inline-size;box-shadow:5px 5px 0 var(--ink)}
+.screen img{width:100%;height:100%;object-fit:cover}
+.screen.made{background:#f3ead8;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%;padding:6% 6% 12%}
+.screen .lab{font-family:Prompt,sans-serif;font-weight:800;background:var(--red);color:#fff;display:inline-block;padding:2px 10px;border-radius:6px;font-size:3.6cqw;transform:rotate(-2deg)}
+.screen .say{font-family:Prompt,sans-serif;font-weight:800;font-size:5.4cqw;line-height:1.2;margin-top:2cqw}
+.screen .prod{border:3px dashed var(--red);border-radius:12px;background:#fff;aspect-ratio:1;display:grid;place-items:center;text-align:center;font-family:Prompt,sans-serif;font-weight:800;color:var(--red);font-size:4.2cqw;line-height:1.2;padding:2cqw}
+.screen .subs{position:absolute;left:0;right:0;bottom:5%;text-align:center;font-family:Prompt,sans-serif;font-weight:600;font-size:3.3cqw;color:#fff}
+.screen .subs span{background:rgba(0,0,0,.72);padding:2px 10px;border-radius:4px}
+.cap{font-family:Prompt,sans-serif;font-weight:600;font-size:16px;margin-top:10px}
+.cap span{font-family:Sarabun,sans-serif;font-weight:400;color:var(--muted);display:block;font-size:16px}
+.ytdesc{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.55;position:relative}
+.ytdesc .row{border:3px dashed var(--red);border-radius:8px;padding:6px 10px;margin:8px 0;font-family:Prompt,sans-serif;font-weight:600;color:var(--red)}
+ul.plain{margin:0;padding-left:22px}
+ul.plain li{margin:6px 0}
+/* form */
+form{display:grid;gap:14px;max-width:560px}
+label{font-family:Prompt,sans-serif;font-weight:600;font-size:16px;display:grid;gap:6px}
+input,select,textarea{font:inherit;font-size:17px;padding:11px 12px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+footer{padding:26px 0 40px;font-size:15px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* focus: the three ways to work together carry the page */
+.lead{font-family:Prompt,sans-serif;font-weight:800;font-size:22px;margin:6px 0 0}
+section.focus{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:26px 22px;margin:18px 0;box-shadow:8px 8px 0 var(--ink)}
+section.focus.slim{box-shadow:none;border-width:2px}
+section.focus h2{display:flex;align-items:center;gap:14px;font-size:clamp(26px,5vw,38px)}
+.big{flex:none;width:1.5em;height:1.5em;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:.9em}
+section.focus .sub{margin-top:8px}
+section.quiet{padding:26px 0}
+section.quiet h2{font-size:clamp(20px,3.6vw,26px)}
+section.quiet .box{border-width:1.5px;padding:16px;font-size:17px}
+section.quiet .num{font-size:24px}
+@media(max-width:520px){section.focus{padding:20px 14px;box-shadow:5px 5px 0 var(--ink)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="../" style="text-decoration:none;color:inherit"><img src="img/logo.png" alt="โลโก้ The Simple Past">The Simple Past</a>
+    <a class="btn red small" href="#contact">ขอข้อมูลคนดู</a>
+  </div>
+
+  <section class="hero">
+    <span class="tag">สำหรับแบรนด์และเอเจนซี</span>
+    <h1>ให้เรื่องจริงในประวัติศาสตร์ <span class="hl">พาแบรนด์ของคุณ</span> ไปถึงคนดู</h1>
+    <p>ช่องเล่าประวัติศาสตร์ภาษาไทยบน Facebook และ YouTube ดูด้านล่างได้เลยว่าสินค้าของคุณจะอยู่ตรงไหนในงานของเรา</p>
+    <div class="cta">
+      <a class="btn red" href="#card">ดูตำแหน่งสินค้าของคุณ ↓</a>
+    </div>
+  </section>
+
+  <p class="lead wrap0">ร่วมงานได้ 3 แบบ</p>
+  <section id="card" class="focus">
+    <h2><span class="big">1</span>การ์ดเล่าเรื่อง 1 ใบ</h2>
+    <p class="sub">การ์ดหน้าตาเดียวกับที่ช่องลงเป็นประจำ เล่าเรื่องจริงที่โยงกับสินค้าของคุณ กรอบเส้นประสีแดงคือตำแหน่งของแบรนด์</p>
+    <div class="mock">
+      <div class="phone">
+        <div class="fbhead"><img src="img/logo.png" alt=""><div><b>เรื่องเก่า เล่าให้ง่าย · The Simple Past</b><span>ได้รับการสนับสนุนโดย <u>แบรนด์ของคุณ</u></span></div></div>
+        <div class="fbcap">เรื่องจริงที่โยงกับสินค้าของคุณ เล่าใน 4–6 บรรทัด ปิดด้วยชื่อแบรนด์ผู้สนับสนุน…</div>
+        <div class="stage">
+          <img src="img/card.jpg" alt="ตัวอย่างการ์ดของช่อง: ภาพถ่ายจริงของมุสโสลินีปี 1926 พร้อมพาดหัว">
+          <div class="slot" style="left:3%;right:3%;bottom:.6%;height:8.6%;font-size:3.5cqw"><span class="logo-ph">โลโก้แบรนด์</span><span>สนับสนุนโดย แบรนด์ของคุณ<br><small>ลิงก์อยู่ในคอมเมนต์แรก</small></span></div>
+          <span class="pin" style="left:50%;top:27%">1</span>
+          <span class="pin" style="left:6%;top:94.6%">2</span>
+        </div>
+        <div class="fbcomment"><img src="img/logo.png" alt=""><div class="bubble"><b>เรื่องเก่า เล่าให้ง่าย · The Simple Past</b>ผู้สนับสนุนเรื่องนี้: แบรนด์ของคุณ <u>ลิงก์ของคุณ</u></div><span class="pin" style="left:95%;top:0">3</span></div>
+      </div>
+      <ul class="legend">
+        <li><span class="pin n">1</span><div><b>ภาพและพาดหัวเป็นเรื่องจริง</b>เราเลือกเรื่องในประวัติศาสตร์ที่เกี่ยวกับสินค้าหรือวงการของคุณ ใช้ภาพถ่ายจริงที่ตรวจที่มาแล้ว การ์ดจึงมีคนอ่านจนจบ</div></li>
+        <li><span class="pin n">2</span><div><b>แถบผู้สนับสนุนท้ายการ์ด</b>โลโก้และชื่อแบรนด์อยู่ในแถบขาวด้านล่าง เห็นชัดบนมือถือ และติดไปกับภาพทุกครั้งที่ถูกแชร์</div></li>
+        <li><span class="pin n">3</span><div><b>ป้ายผู้สนับสนุนและลิงก์</b>โพสต์ติดป้ายผู้สนับสนุนตามกติกาของ Facebook ลิงก์ของคุณอยู่ในคอมเมนต์แรกที่ปักหมุดไว้</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="clip" class="focus">
+    <h2><span class="big">2</span>ช่วงผู้สนับสนุนในคลิปยาว</h2>
+    <p class="sub">เจ้าของช่องพูดถึงสินค้าของคุณเอง 45–60 วินาที ในคลิปยาว 7–9 นาที แถบสีแดงคือช่วงของแบรนด์</p>
+    <div class="tl" role="img" aria-label="เส้นเวลาของคลิปยาว 8 นาที: เปิดเรื่อง 15 วินาที เล่าเรื่องถึงนาทีที่ 1 ช่วงผู้สนับสนุนราวนาทีที่ 1 ถึง 2 เล่าเรื่องต่อ และหน้าปิดท้าย">
+      <div class="hook"></div><div class="story1"></div><div class="sp"></div><div class="story2">เล่าเรื่องต่อจนจบ</div><div class="end"></div>
+    </div>
+    <div class="tlmarks"><span>0:00</span><span>8:00</span></div>
+    <div class="tlkey"><span><i style="background:#fff"></i>เปิดเรื่อง 15 วินาที</span><span><i style="background:var(--red)"></i>ช่วงผู้สนับสนุน ราวนาทีที่ 1–2</span><span><i style="background:var(--yellow)"></i>หน้าปิดท้าย</span></div>
+
+    <div class="screens">
+      <div>
+        <div class="screen made">
+          <div><span class="lab">ผู้สนับสนุนคลิปนี้</span><div class="say">แบรนด์ของคุณ<br>ทำอะไรให้คนดูได้</div></div>
+          <div class="prod">ภาพสินค้า<br>หรือหน้าจอแอป<br>ของคุณ</div>
+          <div class="subs"><span>คลิปนี้ได้รับการสนับสนุนจาก แบรนด์ของคุณ</span></div>
+          <span class="pin" style="left:6%;top:12%">1</span>
+        </div>
+        <p class="cap">1 · ช่วงผู้สนับสนุน<span>ภาพสินค้าของคุณขึ้นเต็มจอในหน้าตาเดียวกับคลิป พร้อมเสียงเจ้าของช่องและคำบรรยาย</span></p>
+      </div>
+      <div>
+        <div class="screen">
+          <img src="img/clip_story.jpg" alt="เฟรมจริงจากคลิปซัดดัม: ภาพถ่ายจริงของไพ่ที่มีรูปซัดดัม พร้อมป้ายข้อความ">
+          <span class="pin" style="left:6%;top:12%">2</span>
+        </div>
+        <p class="cap">2 · เนื้อเรื่องไม่มีโฆษณาแทรก<span>เฟรมจริงจากคลิปของช่อง นอกช่วงผู้สนับสนุน เรื่องเดินต่อโดยไม่มีสินค้าปนในภาพ คนดูจึงอยู่จนจบ</span></p>
+      </div>
+      <div>
+        <div class="screen">
+          <img src="img/clip_end.jpg" alt="หน้าปิดท้ายจริงของคลิป: โลโก้ช่องและคำว่า เรื่องเก่า เล่าให้ง่าย กับ The Simple Past">
+          <div class="slot" style="left:22%;right:22%;bottom:2.5%;height:13%;font-size:3.3cqw;white-space:nowrap"><span class="logo-ph">โลโก้แบรนด์</span><span>ขอบคุณผู้สนับสนุน</span></div>
+          <span class="pin" style="left:6%;top:12%">3</span>
+        </div>
+        <p class="cap">3 · หน้าปิดท้าย<span>โลโก้ของคุณอยู่ใต้โลโก้ช่องในหน้าสุดท้ายของคลิป</span></p>
+      </div>
+    </div>
+
+    <div class="mock wide" style="margin-top:26px">
+      <div class="ytdesc">
+        <b style="font-family:Prompt,sans-serif">คำอธิบายใต้คลิป</b>
+        <div class="row">ผู้สนับสนุนคลิปนี้: แบรนด์ของคุณ · ลิงก์ของคุณ</div>
+        สรุปเรื่องในคลิป 3–4 บรรทัด…<br>แหล่งข้อมูลหลัก…
+        <span class="pin" style="left:97%;top:12%">4</span>
+      </div>
+      <ul class="legend">
+        <li><span class="pin n">4</span><div><b>ลิงก์อยู่บรรทัดแรก</b>ลิงก์ของคุณอยู่บรรทัดแรกของคำอธิบายบน YouTube และในคอมเมนต์แรกบน Facebook คลิปติดป้ายว่ามีผู้สนับสนุนทั้งสองที่</div></li>
+      </ul>
+    </div>
+    <p class="note">คลิปเดียวกันลงทั้ง Facebook และ YouTube และอยู่บนช่องถาวร</p>
+  </section>
+
+  <section class="focus slim">
+    <h2><span class="big">3</span>คลิปยาวทั้งเรื่อง</h2>
+    <p class="sub">เล่าเรื่องจริงที่เป็นของแบรนด์หรือวงการของคุณ เช่น ที่มาของสินค้าชนิดนั้น ใช้ตำแหน่งแบรนด์แบบเดียวกับแบบที่ 2 และเพิ่มชื่อแบรนด์ในช่วงเปิดเรื่อง งานแบบนี้ใช้เวลาผลิตราว 2 สัปดาห์</p>
+  </section>
+
+  <section class="quiet">
+    <h2>สิ่งที่คุณได้รับทุกงาน</h2>
+    <div class="grid3" style="margin-top:16px">
+      <div class="box fact"><b>ดูงานก่อนลง 1 รอบ</b>คุณเห็นการ์ดหรือช่วงผู้สนับสนุนฉบับจริงก่อนเผยแพร่ และขอแก้ได้ 1 รอบ</div>
+      <div class="box fact"><b>ลงตามวันเวลาที่นัด</b>ช่องลงงานเวลา 10:00 เป็นประจำ งานของคุณลงตามวันที่ตกลงกัน</div>
+      <div class="box fact"><b>รายงานผลหลัง 7 วัน</b>ยอดเข้าถึง ยอดวิว และยอดคลิกลิงก์ พร้อมภาพหน้าจอจากหลังบ้าน ส่งให้โดยไม่ต้องทวง</div>
+    </div>
+    <div class="box" style="margin-top:16px">
+      <b style="font-family:Prompt,sans-serif;font-size:19px">สิ่งที่ช่องไม่รับ และไม่สัญญา</b>
+      <ul class="plain">
+        <li>ไม่รับการพนัน เงินกู้ และสินค้าที่อ้างสรรพคุณเกินจริง</li>
+        <li>ไม่บิดข้อเท็จจริงทางประวัติศาสตร์ให้เข้ากับสินค้า</li>
+        <li>ไม่รับประกันยอดวิวหรือยอดขาย เราสัญญาเฉพาะชิ้นงาน วันลง และรายงานผล</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="quiet">
+    <h2>ช่องนี้ต่างจากช่องอื่นตรงไหน</h2>
+    <p class="sub">คุณกำลังฝากชื่อแบรนด์ไว้กับคนคนหนึ่ง ไม่ใช่กับระบบผลิตคลิปอัตโนมัติ</p>
+    <div class="grid3">
+      <div class="box fact"><b>เสียงของผู้ทำช่องเอง</b>คลิปยาวทุกคลิปอ่านด้วยเสียงจริงของเจ้าของช่อง ช่วงที่พูดถึงสินค้าของคุณก็เป็นเสียงเดียวกัน</div>
+      <div class="box fact"><b>ตรวจข้อมูลทุกเรื่อง</b>ทุกคลิปและทุกการ์ดมีรายการแหล่งข้อมูลกำกับ ชื่อแบรนด์จะไม่ไปอยู่ข้างข้อมูลผิด</div>
+      <div class="box fact"><b>ตอบคนดูทุกคน</b>เจ้าของช่องตอบคอมเมนต์เองโดยเรียกชื่อ คนดูจึงเป็นคนจริงที่คุยกลับ</div>
+    </div>
+  </section>
+
+  <section class="quiet">
+    <h2>ตัวเลขของช่อง</h2>
+    <p class="sub">ยอดวิว 28 วันล่าสุดและภาพหน้าจอจากหลังบ้าน ขอได้ทางแบบฟอร์มด้านล่าง</p>
+    <div class="grid4">
+      <div class="box"><div class="num">2.8 หมื่น</div><div class="numlabel">ผู้ติดตามบน Facebook</div></div>
+      <div class="box"><div class="num">1.35 ล้าน</div><div class="numlabel">ยอดวิวคลิปที่ดีที่สุด (บิน ลาเดน, Facebook)</div></div>
+      <div class="box"><div class="num">7–9 นาที</div><div class="numlabel">ความยาวคลิปหลัก</div></div>
+      <div class="box"><div class="num">25–34 ปี</div><div class="numlabel">กลุ่มคนดูหลัก ส่วนใหญ่เป็นผู้ชาย (YouTube)</div></div>
+    </div>
+    <p class="note">ตัวเลขอัปเดตล่าสุด: 28 ธันวาคม 2026</p>
+  </section>
+
+  <section id="contact">
+    <h2>ขอข้อมูลคนดู หรือคุยงาน</h2>
+    <p class="sub">กรอก 4 ช่อง เราจะส่งข้อมูลคนดูล่าสุดและตอบกลับทางอีเมลภายใน 2 วันทำการ</p>
+    <form id="askform" novalidate>
+      <label>ชื่อแบรนด์หรือเอเจนซี<input type="text" name="brand" autocomplete="organization" required></label>
+      <label>อีเมลสำหรับตอบกลับ<input type="email" name="email" autocomplete="email" required></label>
+      <label>สนใจแบบไหน
+        <select name="kind"><option>ยังไม่แน่ใจ ขอข้อมูลคนดูก่อน</option><option>การ์ดเล่าเรื่อง 1 ใบ</option><option>ช่วงผู้สนับสนุนในคลิปยาว</option><option>คลิปยาวทั้งเรื่อง</option></select>
+      </label>
+      <label>สินค้าหรือเรื่องที่อยากให้เล่า (ไม่บังคับ)<textarea name="msg" rows="3"></textarea></label>
+      <div><button id="askbtn" class="btn red" type="submit">ส่งคำขอ</button></div>
+      <p id="askmsg" class="note" role="status" style="margin:0">ใช้ตอบกลับเรื่องงานเท่านั้น ไม่ส่งต่อให้ใคร</p>
+    </form>
+  </section>
+
+  <footer>เรื่องเก่า เล่าให้ง่าย · The Simple Past · <a href="../" style="color:inherit">หน้าเว็บ</a> · <a href="https://www.facebook.com/100082024890340" style="color:inherit">Facebook</a> · <a href="https://www.youtube.com/channel/UC7J3mr9bMHVF2OrIuyEusiA" style="color:inherit">YouTube</a></footer>
+</div>
+<script>
+(function(){var f=document.getElementById('askform');if(!f)return;var m=document.getElementById('askmsg'),b=document.getElementById('askbtn');
+var U='https://docs.google.com/forms/d/e/1FAIpQLScmGwuc6NyerPxaicMS2vVkoPbihuMLbRkMqMHuQTToq69maw/formResponse';
+var E={brand:'entry.911140041',email:'entry.611993803',kind:'entry.1941562293',msg:'entry.109803697'};
+f.addEventListener('submit',function(ev){ev.preventDefault();
+ var brand=f.brand.value.trim(),email=f.email.value.trim();
+ if(!brand){m.textContent='กรุณาใส่ชื่อแบรนด์หรือเอเจนซีครับ';f.brand.focus();return;}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){m.textContent='อีเมลยังไม่ถูกต้อง ลองตรวจอีกครั้งครับ';f.email.focus();return;}
+ b.disabled=true;m.textContent='กำลังส่ง...';
+ var d=new URLSearchParams();d.append(E.brand,brand);d.append(E.email,email);d.append(E.kind,f.kind.value);d.append(E.msg,f.msg.value.trim());
+ fetch(U,{method:'POST',mode:'no-cors',body:d}).then(function(){m.textContent='ส่งแล้ว ขอบคุณครับ เราจะตอบกลับทางอีเมลภายใน 2 วันทำการ';f.reset();b.disabled=false;})
+ .catch(function(){m.textContent='ส่งไม่สำเร็จ ลองใหม่อีกครั้ง หรือทักเพจ The Simple Past ได้เลยครับ';b.disabled=false;});});})();
+</script>
+</body>
+</html>
